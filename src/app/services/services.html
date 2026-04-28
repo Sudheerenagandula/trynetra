@@ -1,0 +1,294 @@
+<!-- services.component.html -->
+<div class="services-page">
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="container">
+      <div class="page-hero-grid">
+        <div class="page-hero-inner">
+          <span class="section-label">Our Services</span>
+          <h1 class="page-hero-title">Everything Your Business Needs<br><span class="gradient-text">to Succeed Online</span></h1>
+          <p class="page-hero-desc">From building your first website to scaling your digital presence — we offer end-to-end web solutions tailored for local businesses in Hyderabad.</p>
+          <div class="hero-ctas">
+            <a routerLink="/contact" class="btn btn-primary">Get a Free Quote →</a>
+            <a routerLink="/websites" class="btn btn-outline">See Our Work</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span class="trust-num">50+</span><span class="trust-label">Projects Done</span></div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><span class="trust-num">98%</span><span class="trust-label">Happy Clients</span></div>
+            <div class="trust-divider"></div>
+            <div class="trust-item"><span class="trust-num">3 days</span><span class="trust-label">Avg. Response</span></div>
+          </div>
+        </div>
+        <div class="hero-image-stack">
+          <div class="hero-img-main">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=85&fit=crop" alt="Web design workspace" loading="eager" />
+            <div class="hero-img-badge">
+              <span class="badge-dot"></span> Available for new projects
+            </div>
+          </div>
+          <div class="hero-img-float hero-img-float-1">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=320&q=80&fit=crop" alt="Analytics dashboard" loading="eager" />
+          </div>
+          <div class="hero-img-float hero-img-float-2">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=280&q=80&fit=crop" alt="Mobile responsive design" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY US STRIP ── -->
+  <section class="why-strip">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-item" *ngFor="let w of whyUs">
+          <span class="why-icon">{{w.icon}}</span>
+          <div>
+            <strong>{{w.title}}</strong>
+            <span>{{w.desc}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WEBSITE STATS — Why Your Website Matters ── -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Industry Data</span>
+        <h2 class="section-title">Why Your Website Is Your <span class="gradient-text">Most Valuable Asset</span></h2>
+        <p class="section-subtitle">The numbers don't lie. Here's what global research says about the impact of professional web design on business growth.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let s of websiteStats">
+          <div class="stat-num">{{s.stat}}</div>
+          <p class="stat-desc">{{s.desc}}</p>
+          <span class="stat-source">— {{s.source}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES GRID ── -->
+  <section class="section services-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Services Built for <span class="gradient-text">Local Businesses</span></h2>
+        <p class="section-subtitle">Every service is designed specifically for small and medium businesses in Hyderabad looking to grow online.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of services; let i = index" [class.featured]="i === 0">
+          <div class="service-img-wrap">
+            <img [src]="service.image" [alt]="service.title" class="service-img" loading="lazy" />
+            <div class="service-img-overlay"></div>
+            <div class="service-icon-badge">{{service.icon}}</div>
+          </div>
+          <div class="service-body">
+            <div class="service-badge" *ngIf="i === 0">Most Popular</div>
+            <h3>{{service.title}}</h3>
+            <p>{{service.desc}}</p>
+            <ul class="service-features">
+              <li *ngFor="let f of service.features">
+                <span class="check">✓</span> {{f}}
+              </li>
+            </ul>
+            <div class="service-footer">
+              <a routerLink="/contact" class="btn" [class.btn-primary]="i === 0" [class.btn-outline]="i !== 0">Get Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INDUSTRY INSIGHTS — What Top Agencies Do ── -->
+  <section class="section insights-section">
+    <div class="glow-orb insights-orb"></div>
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Industry Insights</span>
+        <h2 class="section-title">Lessons from the <span class="gradient-text">World's Best Agencies</span></h2>
+        <p class="section-subtitle">We study how award-winning global agencies operate — and bring those same principles to your Hyderabad business.</p>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card" *ngFor="let ins of industryInsights">
+          <div class="insight-header">
+            <span class="insight-icon">{{ins.icon}}</span>
+            <div>
+              <div class="insight-agency">{{ins.agency}}</div>
+              <div class="insight-badge">{{ins.badge}}</div>
+            </div>
+          </div>
+          <h3 class="insight-title">"{{ins.insight}}"</h3>
+          <p class="insight-desc">{{ins.desc}}</p>
+          <div class="insight-takeaway">
+            <span class="takeaway-label">Our takeaway</span>
+            <p>{{ins.takeaway}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTS BANNER ── -->
+  <section class="results-section">
+    <div class="container">
+      <div class="results-inner">
+        <div class="results-text">
+          <span class="section-label">Real Results</span>
+          <h2 class="section-title">Our Clients See Real Growth</h2>
+          <p class="section-subtitle">We don't just build websites — we build business assets that generate leads and revenue for our clients.</p>
+          <a routerLink="/websites" class="btn btn-primary" style="margin-top: 1.5rem;">See Case Studies →</a>
+        </div>
+        <div class="results-cards">
+          <div class="result-card" *ngFor="let r of results">
+            <div class="result-num">{{r.num}}</div>
+            <div class="result-title">{{r.title}}</div>
+            <div class="result-client">— {{r.client}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GLOBAL AGENCY CREDIBILITY STRIP ── -->
+  <section class="agencies-strip">
+    <div class="container">
+      <div class="agencies-strip-label">Our approach is inspired by the world's leading agencies</div>
+      <div class="agencies-strip-grid">
+        <div class="agency-pill" *ngFor="let a of trustedAgencies">
+          <span class="agency-pill-icon">{{a.icon}}</span>
+          <div>
+            <div class="agency-pill-name">{{a.name}}</div>
+            <div class="agency-pill-label">{{a.label}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ADD-ONS ── -->
+  <section class="section addons-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Add-Ons</span>
+        <h2 class="section-title">Supercharge Your Website</h2>
+        <p class="section-subtitle">Optional extras to take your website to the next level.</p>
+      </div>
+      <div class="addons-grid">
+        <div class="addon-card" *ngFor="let a of addons">
+          <span class="addon-icon">{{a.icon}}</span>
+          <div>
+            <h4>{{a.title}}</h4>
+            <p>{{a.desc}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="section process-section">
+    <div class="glow-orb process-orb"></div>
+    <div class="container">
+      <div class="process-inner">
+        <div class="process-left">
+          <span class="section-label">Our Process</span>
+          <h2 class="section-title">How We Deliver Your Project</h2>
+          <p class="section-subtitle">A smooth, transparent process from first call to launch — no surprises, no delays.</p>
+          <div class="process-img-wrap">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&q=80&fit=crop" alt="Team collaboration" loading="lazy" />
+            <div class="process-img-tag">Avg. delivery: 10 days ⚡</div>
+          </div>
+        </div>
+        <div class="process-timeline">
+          <div class="process-step" *ngFor="let p of process; let i = index">
+            <div class="process-dot">{{i+1}}</div>
+            <div class="process-content">
+              <h3>{{p.title}}</h3>
+              <p>{{p.desc}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" *ngFor="let t of testimonials">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"{{t.text}}"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">{{t.initials}}</div>
+            <div>
+              <div class="author-name">{{t.name}}</div>
+              <div class="author-biz">{{t.business}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section faq-section">
+    <div class="container">
+      <div class="faq-inner">
+        <div class="faq-left">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Can't find your answer? Feel free to reach out.</p>
+          <div class="faq-img-wrap">
+            <img src="https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=460&q=80&fit=crop" alt="Customer support" loading="lazy" />
+          </div>
+          <a routerLink="/contact" class="btn btn-outline" style="margin-top:24px">Ask a Question →</a>
+        </div>
+        <div class="faq-right">
+          <div class="faq-item" *ngFor="let faq of faqs" (click)="faq.open = !faq.open" [class.open]="faq.open">
+            <div class="faq-question">
+              <span>{{faq.q}}</span>
+              <span class="faq-toggle">{{faq.open ? '−' : '+'}}</span>
+            </div>
+            <div class="faq-answer" *ngIf="faq.open">{{faq.a}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="section final-cta-section">
+    <div class="container">
+      <div class="final-cta-card">
+        <div class="final-cta-img">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&fit=crop" alt="Modern office" loading="lazy" />
+          <div class="final-cta-img-overlay"></div>
+        </div>
+        <div class="final-cta-content">
+          <span class="section-label">Ready to Start?</span>
+          <h2>Let's Build Something <span class="gradient-text">Amazing Together</span></h2>
+          <p>Book a free 30-minute consultation. We'll discuss your goals, show you examples, and give you a clear quote — no pressure, no commitment.</p>
+          <div class="final-cta-actions">
+            <a routerLink="/contact" class="btn btn-primary">Book Free Consultation →</a>
+            <a href="https://wa.me/919999999999" class="btn btn-whatsapp" target="_blank">💬 WhatsApp Us</a>
+          </div>
+          <div class="final-cta-note">✓ Free consultation &nbsp;·&nbsp; ✓ No hidden fees &nbsp;·&nbsp; ✓ Reply within 24hrs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

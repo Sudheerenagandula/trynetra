@@ -1,0 +1,144 @@
+<!-- blog-detail.component.html -->
+<div class="blog-detail-page" *ngIf="post">
+
+  <!-- ── HERO ── -->
+  <section class="detail-hero">
+    <div class="detail-hero-bg">
+      <img [src]="post.image" [alt]="post.title" class="detail-hero-img" />
+      <div class="detail-hero-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="detail-hero-inner">
+        <a routerLink="/blog" class="back-link">← Back to Blog</a>
+        <div class="detail-meta">
+          <span class="post-category-badge">{{post.category}}</span>
+          <span class="detail-dot">·</span>
+          <span class="detail-read-time">{{post.readTime}}</span>
+          <span class="detail-dot">·</span>
+          <span class="detail-date">{{post.date}}</span>
+        </div>
+        <h1 class="detail-title">{{post.title}}</h1>
+        <p class="detail-excerpt">{{post.excerpt}}</p>
+        <div class="detail-author-row">
+          <div class="author-avatar-lg">{{post.authorInitials}}</div>
+          <div>
+            <div class="detail-author-name">{{post.author}}</div>
+            <div class="detail-author-role">{{post.authorRole}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ARTICLE BODY ── -->
+  <section class="article-section">
+    <div class="container">
+      <div class="article-layout">
+
+        <!-- MAIN CONTENT -->
+        <article class="article-body">
+          <div class="article-intro">{{post.excerpt}}</div>
+
+          <ng-container *ngFor="let section of contentSections">
+            <div class="article-section-block" *ngIf="section.heading">
+              <h2 class="article-h2">{{section.heading}}</h2>
+              <div class="article-text" [innerHTML]="formatBody(section.body)"></div>
+            </div>
+            <div class="article-text" *ngIf="!section.heading" [innerHTML]="formatBody(section.body)"></div>
+          </ng-container>
+
+          <!-- TAGS -->
+          <div class="article-tags">
+            <span class="tags-label">Tags:</span>
+            <span class="tag" *ngFor="let t of post.tags">{{t}}</span>
+          </div>
+
+          <!-- AUTHOR BIO -->
+          <div class="author-bio-card">
+            <div class="author-avatar-xl">{{post.authorInitials}}</div>
+            <div>
+              <div class="bio-name">{{post.author}}</div>
+              <div class="bio-role">{{post.authorRole}}</div>
+              <p class="bio-text">Helping Hyderabad businesses build a stronger digital presence through thoughtful design, SEO, and practical web strategy.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="article-sidebar">
+
+          <!-- TABLE OF CONTENTS -->
+          <div class="sidebar-card toc-card">
+            <div class="sidebar-card-title">In This Article</div>
+            <ul class="toc-list">
+              <li *ngFor="let section of contentSections; let i = index">
+                <span *ngIf="section.heading" class="toc-item">{{section.heading}}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- CTA -->
+          <div class="sidebar-card sidebar-cta-card">
+            <div class="sidebar-cta-icon">💬</div>
+            <h3>Need a Website for Your Business?</h3>
+            <p>We build professional websites for local businesses in Hyderabad. Fast delivery, honest pricing.</p>
+            <a routerLink="/contact" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem;">Get a Free Quote →</a>
+            <a href="https://wa.me/919999999999" class="btn btn-whatsapp" style="width:100%;justify-content:center;margin-top:.5rem;" target="_blank">💬 WhatsApp Us</a>
+          </div>
+
+          <!-- SHARE -->
+          <div class="sidebar-card share-card">
+            <div class="sidebar-card-title">Share This Article</div>
+            <div class="share-buttons">
+              <button class="share-btn">𝕏 Twitter</button>
+              <button class="share-btn">in LinkedIn</button>
+              <button class="share-btn">📋 Copy Link</button>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RELATED POSTS ── -->
+  <section class="related-section">
+    <div class="container">
+      <div class="related-header">
+        <span class="section-label">Keep Reading</span>
+        <h2 class="section-title">More <span class="gradient-text">Articles</span></h2>
+      </div>
+      <div class="related-grid">
+        <a class="post-card" *ngFor="let p of relatedPosts" [routerLink]="['/blog', p.id]">
+          <div class="post-img-wrap">
+            <img [src]="p.image" [alt]="p.title" loading="lazy" />
+            <div class="post-img-overlay"></div>
+            <span class="post-type-badge">{{p.category}}</span>
+          </div>
+          <div class="post-body">
+            <div class="post-top-meta">
+              <span class="post-date-sm">{{p.date}}</span>
+              <span class="post-dot">·</span>
+              <span class="post-read-sm">{{p.readTime}}</span>
+            </div>
+            <h3 class="post-title">{{p.title}}</h3>
+            <p class="post-excerpt">{{p.excerpt}}</p>
+            <div class="post-footer">
+              <div class="post-author-mini">
+                <div class="author-avatar-sm">{{p.authorInitials}}</div>
+                <span class="author-name-sm">{{p.author}}</span>
+              </div>
+              <span class="post-cta">Read →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ── 404 fallback ── -->
+<div class="not-found" *ngIf="!post">
+  <p>Post not found. <a routerLink="/blog">Back to Blog</a></p>
+</div>

@@ -1,0 +1,129 @@
+<!-- blog.component.html -->
+<div class="blog-page">
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <span class="section-label">Our Blog</span>
+        <h1 class="page-hero-title">Insights to Help Your Business<br><span class="gradient-text">Grow Online</span></h1>
+        <p class="page-hero-desc">Practical tips, industry insights, and real-world advice on web design, SEO, and digital growth — written for Hyderabad business owners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED POSTS (shown only when All is selected) ── -->
+  <section class="section featured-section" *ngIf="activeCategory === 'All'">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Featured</span>
+        <h2 class="section-title">Editor's <span class="gradient-text">Picks</span></h2>
+      </div>
+      <div class="featured-grid">
+        <a class="featured-card" *ngFor="let post of featuredPosts; let i = index"
+           [routerLink]="['/blog', post.id]"
+           [class.featured-card--large]="i === 0">
+          <div class="featured-img-wrap">
+            <img [src]="post.image" [alt]="post.title" loading="eager" />
+            <div class="featured-img-overlay"></div>
+            <div class="featured-meta-overlay">
+              <span class="post-category-badge">{{post.category}}</span>
+              <span class="post-read-time">{{post.readTime}}</span>
+            </div>
+          </div>
+          <div class="featured-body">
+            <div class="post-date">{{post.date}}</div>
+            <h3 class="featured-title">{{post.title}}</h3>
+            <p class="featured-excerpt">{{post.excerpt}}</p>
+            <div class="post-author-row">
+              <div class="author-avatar">{{post.authorInitials}}</div>
+              <div>
+                <div class="author-name">{{post.author}}</div>
+                <div class="author-role">{{post.authorRole}}</div>
+              </div>
+              <span class="read-more-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILTER TABS ── -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn"
+          *ngFor="let cat of categories"
+          [class.active]="activeCategory === cat"
+          (click)="setCategory(cat)">
+          {{cat}}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ALL POSTS GRID ── -->
+  <section class="section posts-section">
+    <div class="container">
+      <div class="posts-grid">
+        <a class="post-card" *ngFor="let post of allFiltered"
+           [routerLink]="['/blog', post.id]">
+          <div class="post-img-wrap">
+            <img [src]="post.image" [alt]="post.title" loading="lazy" />
+            <div class="post-img-overlay"></div>
+            <span class="post-type-badge">{{post.category}}</span>
+          </div>
+          <div class="post-body">
+            <div class="post-top-meta">
+              <span class="post-date-sm">{{post.date}}</span>
+              <span class="post-dot">·</span>
+              <span class="post-read-sm">{{post.readTime}}</span>
+            </div>
+            <h3 class="post-title">{{post.title}}</h3>
+            <p class="post-excerpt">{{post.excerpt}}</p>
+            <div class="post-tags">
+              <span class="tag" *ngFor="let t of post.tags">{{t}}</span>
+            </div>
+            <div class="post-footer">
+              <div class="post-author-mini">
+                <div class="author-avatar-sm">{{post.authorInitials}}</div>
+                <span class="author-name-sm">{{post.author}}</span>
+              </div>
+              <span class="post-cta">Read article →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="empty-state" *ngIf="allFiltered.length === 0">
+        <div class="empty-icon">📭</div>
+        <p>No posts in this category yet. Check back soon!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER CTA ── -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="glow-orb newsletter-orb"></div>
+        <div class="newsletter-content">
+          <span class="section-label">Stay Updated</span>
+          <h2>Get Weekly Tips for <span class="gradient-text">Growing Your Business</span></h2>
+          <p>Join 500+ Hyderabad business owners who get our latest articles, tips, and resources delivered every week.</p>
+            <a routerLink="/contact" class="btn">
+          Get in Touch
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
