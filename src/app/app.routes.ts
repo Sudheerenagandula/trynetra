@@ -5,7 +5,6 @@ import { ServicesComponent } from './services/services';
 import { BlogComponent } from './blog/blog';
 import { ContactComponent } from './contact/contact';
 import { BlogDetailComponent } from './blog-detail-component/blog-detail-component';
-
 export const routes: Routes = [
   {
     path: '',

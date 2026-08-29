@@ -1,164 +1,636 @@
-import { Component, AfterViewInit, ElementRef, QueryList, ViewChildren, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import {
+  AfterViewInit, Component, ElementRef, OnDestroy, ViewChild
+} from '@angular/core';
+
+
+interface Particle {
+  x: number;
+  y: number;
+
+  vx: number;
+  vy: number;
+
+  size: number;
+  opacity: number;
+}
+
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [RouterLink, CommonModule],
   templateUrl: './home.html',
   styleUrls: ['./home.css']
 })
-export class HomeComponent implements AfterViewInit, OnInit {
-  websitesDelivered=50;
-launchTime=7;
-satisfaction=100;
-rating=5;
-ngOnInit() {
-    this.animateCounter('websitesDelivered', 50, 20);
-    this.animateCounter('launchTime', 7, 80);
-    this.animateCounter('satisfaction', 100, 15);
-    this.animateCounter('rating', 5, 120);
-  }
-
-  animateCounter(field: keyof HomeComponent, target: number, speed: number) {
-
-    const interval = setInterval(() => {
-
-      if ((this as any)[field] < target) {
-        (this as any)[field]++;
-      } else {
-        clearInterval(interval);
-      }
-
-    }, speed);
-
-  }
-
-  /* -------- COUNTER ELEMENTS -------- */
-  @ViewChildren('counter') counters!: QueryList<ElementRef>;
+export class HomeComponent implements AfterViewInit, OnDestroy {
 
 
-  ngAfterViewInit() {
-    this.counters.forEach(counter => {
+  /* =========================================================================
+     STATS
+     ========================================================================= */
 
-      const element = counter.nativeElement;
-      const target = +element.getAttribute('data-count');
+  websitesDelivered = 50;
 
-      let count = 0;
-      const speed = target / 100;
+  launchTime = 7;
 
-      const updateCounter = () => {
+  satisfaction = 98;
 
-        count += speed;
+  rating = 5;
 
-        if (count < target) {
 
-          if (element.innerText.includes('+')) {
-            element.innerText = Math.floor(count) + '+';
-          }
-          else if (element.innerText.includes('%')) {
-            element.innerText = Math.floor(count) + '%';
-          }
-          else if (element.innerText.includes('Days')) {
-            element.innerText = Math.floor(count) + ' Days';
-          }
-          else if (element.innerText.includes('★')) {
-            element.innerText = Math.floor(count) + '★';
-          }
-
-          requestAnimationFrame(updateCounter);
-
-        } else {
-
-          if (element.innerText.includes('+')) element.innerText = target + '+';
-          else if (element.innerText.includes('%')) element.innerText = target + '%';
-          else if (element.innerText.includes('Days')) element.innerText = target + ' Days';
-          else if (element.innerText.includes('★')) element.innerText = target + '★';
-
-        }
-
-      };
-
-      updateCounter();
-
-    });
-  }
-
-  /* -------- YOUR EXISTING DATA -------- */
+  /* =========================================================================
+     BUSINESS TYPES
+     ========================================================================= */
 
   businesses = [
     {
-      icon: '🛍️',
-      name: 'Retail Shops',
-      desc: 'Clothing stores, electronics shops, gift stores & more.',
-      img: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=80&auto=format&fit=crop'
-    },
-    {
-      icon: '🍽️',
-      name: 'Restaurants & Cafés',
-      desc: 'Food menus, reservations, and online ordering.',
-      img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop'
-    },
-    {
-      icon: '💇',
-      name: 'Salons & Spas',
-      desc: 'Showcase services, pricing, and appointment booking.',
-      img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&auto=format&fit=crop'
-    },
-    {
-      icon: '🏋️',
-      name: 'Gyms & Fitness',
-      desc: 'Membership plans, trainers, and class schedules.',
-      img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&auto=format&fit=crop'
-    },
-    {
+      name: 'Healthcare & Clinics',
+      desc: 'Professional websites that help healthcare providers build trust and connect with more patients.',
       icon: '🏥',
-      name: 'Clinics & Doctors',
-      desc: 'Patient info, services, and appointment booking.',
-      img: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=80&auto=format&fit=crop'
+      img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80'
     },
     {
-      icon: '🔧',
-      name: 'Service Providers',
-      desc: 'Plumbers, electricians, carpenters & all local services.',
-      img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80&auto=format&fit=crop'
+      name: 'Restaurants & Cafés',
+      desc: 'Beautiful websites that showcase your menu, atmosphere and make it easy for customers to find you.',
+      icon: '🍽️',
+      img: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80'
     },
+    {
+      name: 'Professional Services',
+      desc: 'Modern digital experiences for consultants, agencies and growing service businesses.',
+      icon: '💼',
+      img: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      name: 'Education',
+      desc: 'Engaging websites for schools, institutes, training centers and education businesses.',
+      icon: '🎓',
+      img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      name: 'Retail & E-Commerce',
+      desc: 'High-quality online experiences designed to showcase products and generate more sales.',
+      icon: '🛍️',
+      img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      name: 'Startups',
+      desc: 'Fast, modern and scalable websites for ambitious startups ready to grow.',
+      icon: '🚀',
+      img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80'
+    }
   ];
+
+
+  /* =========================================================================
+     PROCESS STEPS
+     ========================================================================= */
 
   steps = [
-    { icon: '💬', title: 'Consult & Plan',  desc: 'We have a free call to understand your business, goals, and preferences.' },
-    { icon: '🎨', title: 'Design & Build',  desc: 'We design and develop your website with your brand colors, content, and style.' },
-    { icon: '🚀', title: 'Launch & Grow',   desc: 'We go live with your website and support you with updates whenever needed.' },
+    {
+      icon: '💬',
+      title: 'Tell Us About Your Business',
+      desc: 'Share your goals, services, ideas and what you want your website to achieve.'
+    },
+    {
+      icon: '🎨',
+      title: 'We Design & Build',
+      desc: 'Our team creates a modern, responsive website tailored specifically for your business.'
+    },
+    {
+      icon: '🚀',
+      title: 'Launch & Grow',
+      desc: 'After your approval, we launch your website and help you establish a strong online presence.'
+    }
   ];
 
+
+  /* =========================================================================
+     FEATURES
+     ========================================================================= */
+
   features = [
-    { icon: '⚡', title: 'Fast & Responsive', desc: 'Loads in under 2 seconds on all devices — mobile, tablet, and desktop.' },
-    { icon: '🔍', title: 'SEO Optimized',     desc: 'Rank higher on Google so local customers can find you easily.' },
-    { icon: '🎨', title: 'Custom Design',     desc: 'No templates. Every website is uniquely designed for your brand.' },
-    { icon: '🔒', title: 'Secure & Reliable', desc: 'SSL certificate, secure hosting, and 99.9% uptime guaranteed.' },
-    { icon: '📞', title: '24/7 Support',      desc: 'Dedicated support whenever you have questions or need changes.' },
-    { icon: '💰', title: 'Affordable Pricing',desc: 'Transparent pricing with no hidden fees. Plans for every budget.' },
+    {
+      icon: '📱',
+      title: 'Mobile Responsive',
+      desc: 'Your website looks great and works perfectly on every screen size.'
+    },
+    {
+      icon: '⚡',
+      title: 'Fast Performance',
+      desc: 'Optimized websites designed for speed, performance and a better user experience.'
+    },
+    {
+      icon: '🔍',
+      title: 'SEO Ready',
+      desc: 'Built with search engine optimization fundamentals to improve discoverability.'
+    },
+    {
+      icon: '🎨',
+      title: 'Custom Design',
+      desc: 'Every website is designed around your business, brand and customers.'
+    },
+    {
+      icon: '🔒',
+      title: 'Secure & Reliable',
+      desc: 'Modern development practices focused on security and reliability.'
+    },
+    {
+      icon: '📈',
+      title: 'Built to Scale',
+      desc: 'A strong digital foundation that can grow together with your business.'
+    }
   ];
+
+
+  /* =========================================================================
+     TESTIMONIALS
+     ========================================================================= */
 
   testimonials = [
     {
-      text: 'WebCraft built our restaurant website in just one week. Our online orders increased by 40% the very first month!',
+      text: 'The entire process was smooth and professional. Our new website looks modern and has helped us build more credibility online.',
       name: 'Rahul Sharma',
-      role: 'Owner, Spice Garden Restaurant',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop'
+      role: 'Business Owner',
+      avatar: 'https://i.pravatar.cc/150?img=12'
     },
     {
-      text: 'I had no website for my salon for 5 years. Now clients book appointments online. Best investment I ever made.',
+      text: 'TryNetra understood exactly what we needed. The design, communication and final result exceeded our expectations.',
       name: 'Priya Reddy',
-      role: 'Owner, Glamour Studio',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop'
+      role: 'Founder',
+      avatar: 'https://i.pravatar.cc/150?img=47'
     },
     {
-      text: 'Professional team, beautiful design, and excellent support. Our gym membership sign-ups doubled after launch.',
+      text: 'We went from having almost no online presence to a professional website that we are proud to share with our customers.',
       name: 'Arjun Kumar',
-      role: 'Director, FitZone Gym',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop'
-    },
+      role: 'Entrepreneur',
+      avatar: 'https://i.pravatar.cc/150?img=33'
+    }
   ];
+
+
+  /* =========================================================================
+     PARTICLE CANVAS
+     ========================================================================= */
+
+  @ViewChild('particleCanvas')
+  particleCanvas!: ElementRef<HTMLCanvasElement>;
+
+
+  private animationFrameId: number | null = null;
+
+  private resizeHandler!: () => void;
+
+  private particles: Particle[] = [];
+
+
+  private readonly mouse = {
+    x: 0,
+    y: 0,
+    active: false
+  };
+
+
+  private readonly particleCount = 75;
+
+  private readonly connectionDistance = 150;
+
+  private readonly mouseDistance = 170;
+
+
+  /* =========================================================================
+     LIFECYCLE
+     ========================================================================= */
+
+  ngAfterViewInit(): void {
+    this.initializeParticles();
+  }
+
+
+  ngOnDestroy(): void {
+
+    if (this.animationFrameId !== null) {
+      cancelAnimationFrame(this.animationFrameId);
+    }
+
+    if (this.resizeHandler) {
+      window.removeEventListener(
+        'resize',
+        this.resizeHandler
+      );
+    }
+
+  }
+
+
+  /* =========================================================================
+     PARTICLE INITIALIZATION
+     ========================================================================= */
+
+  private initializeParticles(): void {
+
+    const canvas =
+      this.particleCanvas.nativeElement;
+
+    const context =
+      canvas.getContext('2d');
+
+
+    if (!context) {
+      return;
+    }
+
+
+    this.resizeHandler = (): void => {
+
+      const hero =
+        canvas.parentElement;
+
+      if (!hero) {
+        return;
+      }
+
+
+      const width =
+        hero.clientWidth;
+
+      const height =
+        hero.clientHeight;
+
+      const pixelRatio =
+        window.devicePixelRatio || 1;
+
+
+      canvas.width =
+        width * pixelRatio;
+
+      canvas.height =
+        height * pixelRatio;
+
+
+      canvas.style.width =
+        `${width}px`;
+
+      canvas.style.height =
+        `${height}px`;
+
+
+      context.setTransform(
+        pixelRatio,
+        0,
+        0,
+        pixelRatio,
+        0,
+        0
+      );
+
+
+      this.createParticles(
+        width,
+        height
+      );
+
+    };
+
+
+    this.resizeHandler();
+
+
+    window.addEventListener(
+      'resize',
+      this.resizeHandler
+    );
+
+
+    canvas.addEventListener(
+      'mousemove',
+      (event: MouseEvent) => {
+
+        const rect =
+          canvas.getBoundingClientRect();
+
+
+        this.mouse.x =
+          event.clientX - rect.left;
+
+        this.mouse.y =
+          event.clientY - rect.top;
+
+        this.mouse.active = true;
+
+      }
+    );
+
+
+    canvas.addEventListener(
+      'mouseleave',
+      () => {
+        this.mouse.active = false;
+      }
+    );
+
+
+    const animate = (): void => {
+
+      const width =
+        canvas.clientWidth;
+
+      const height =
+        canvas.clientHeight;
+
+
+      context.clearRect(
+        0,
+        0,
+        width,
+        height
+      );
+
+
+      this.updateParticles(
+        width,
+        height
+      );
+
+
+      this.drawConnections(
+        context
+      );
+
+
+      this.drawParticles(
+        context
+      );
+
+
+      this.animationFrameId =
+        requestAnimationFrame(
+          animate
+        );
+
+    };
+
+
+    animate();
+
+  }
+
+
+  /* =========================================================================
+     CREATE PARTICLES
+     ========================================================================= */
+
+  private createParticles(
+    width: number,
+    height: number
+  ): void {
+
+    this.particles = [];
+
+
+    for (
+      let i = 0;
+      i < this.particleCount;
+      i++
+    ) {
+
+      this.particles.push({
+
+        x:
+          Math.random() * width,
+
+        y:
+          Math.random() * height,
+
+        vx:
+          (Math.random() - 0.5) * 0.45,
+
+        vy:
+          (Math.random() - 0.5) * 0.45,
+
+        size:
+          Math.random() * 2.5 + 1,
+
+        opacity:
+          Math.random() * 0.55 + 0.35
+
+      });
+
+    }
+
+  }
+
+
+  /* =========================================================================
+     UPDATE PARTICLES
+     ========================================================================= */
+
+  private updateParticles(
+    width: number,
+    height: number
+  ): void {
+
+    this.particles.forEach(
+      (particle: Particle) => {
+
+        particle.x += particle.vx;
+
+        particle.y += particle.vy;
+
+
+        if (this.mouse.active) {
+
+          const dx =
+            particle.x - this.mouse.x;
+
+          const dy =
+            particle.y - this.mouse.y;
+
+
+          const distance =
+            Math.sqrt(
+              dx * dx +
+              dy * dy
+            );
+
+
+          if (
+            distance > 0 &&
+            distance < this.mouseDistance
+          ) {
+
+            const force =
+              (this.mouseDistance - distance) /
+              this.mouseDistance;
+
+
+            particle.x +=
+              (dx / distance) *
+              force *
+              0.8;
+
+
+            particle.y +=
+              (dy / distance) *
+              force *
+              0.8;
+
+          }
+
+        }
+
+
+        if (particle.x < -10) {
+          particle.x = width + 10;
+        }
+
+        if (particle.x > width + 10) {
+          particle.x = -10;
+        }
+
+        if (particle.y < -10) {
+          particle.y = height + 10;
+        }
+
+        if (particle.y > height + 10) {
+          particle.y = -10;
+        }
+
+      }
+    );
+
+  }
+
+
+  /* =========================================================================
+     DRAW CONNECTIONS
+     ========================================================================= */
+
+  private drawConnections(
+    context: CanvasRenderingContext2D
+  ): void {
+
+    for (
+      let i = 0;
+      i < this.particles.length;
+      i++
+    ) {
+
+      for (
+        let j = i + 1;
+        j < this.particles.length;
+        j++
+      ) {
+
+        const particleA =
+          this.particles[i];
+
+        const particleB =
+          this.particles[j];
+
+
+        const dx =
+          particleA.x - particleB.x;
+
+        const dy =
+          particleA.y - particleB.y;
+
+
+        const distance =
+          Math.sqrt(
+            dx * dx +
+            dy * dy
+          );
+
+
+        if (
+          distance <
+          this.connectionDistance
+        ) {
+
+          const opacity =
+            1 -
+            distance /
+            this.connectionDistance;
+
+
+          context.beginPath();
+
+
+          context.moveTo(
+            particleA.x,
+            particleA.y
+          );
+
+
+          context.lineTo(
+            particleB.x,
+            particleB.y
+          );
+
+
+          context.strokeStyle =
+            `rgba(255, 255, 255, ${opacity * 0.32})`;
+
+
+          context.lineWidth = 0.8;
+
+
+          context.stroke();
+
+        }
+
+      }
+
+    }
+
+  }
+
+
+  /* =========================================================================
+     DRAW PARTICLES
+     ========================================================================= */
+
+  private drawParticles(
+    context: CanvasRenderingContext2D
+  ): void {
+
+    this.particles.forEach(
+      (particle: Particle) => {
+
+        context.beginPath();
+
+
+        context.arc(
+          particle.x,
+          particle.y,
+          particle.size,
+          0,
+          Math.PI * 2
+        );
+
+
+        context.fillStyle =
+          `rgba(
+            255,
+            255,
+            255,
+            ${particle.opacity}
+          )`;
+
+
+        context.shadowColor =
+          'rgba(255, 255, 255, 0.75)';
+
+        context.shadowBlur = 8;
+
+
+        context.fill();
+
+
+        context.shadowBlur = 0;
+
+      }
+    );
+
+  }
+
 }
