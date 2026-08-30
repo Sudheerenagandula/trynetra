@@ -38,6 +38,367 @@
 </section>
 
 
+<!-- ─── VALUE PROPOSITION ─────────────────────────────────── -->
+<section class="section value-section">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-tag">
+        Why Partner With Us
+      </div>
+
+      <h2 class="section-title">
+        Every Great Unicorn Company<br>
+        Started as an Undeveloped Idea
+      </h2>
+
+      <p class="section-sub">
+        Your idea, our code — partners from day one.
+        We take big ideas from concept to launch.
+      </p>
+
+    </div>
+
+    <div class="value-grid">
+
+      <div
+        class="value-card"
+        *ngFor="let v of valueProps"
+      >
+
+        <div class="value-icon">
+          {{ v.icon }}
+        </div>
+
+        <h4>{{ v.title }}</h4>
+        <p>{{ v.desc }}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ─── SOFTWARE DEVELOPMENT SERVICES ─────────────────────── -->
+<section class="section dev-services-section">
+
+  <div class="container">
+
+    <div class="dev-services-grid">
+
+      <div class="dev-services-copy">
+
+        <div class="dev-badge">
+          <span class="dev-badge-ico">📦</span>
+          Software Engineering
+        </div>
+
+        <h2 class="dev-title">
+          Software Development
+          <span class="dev-title-accent">Services</span>
+        </h2>
+
+        <p class="dev-sub">
+          We develop enterprise-grade software systems designed for
+          scalability, automation, security, and operational efficiency.
+        </p>
+
+        <div class="dev-services-label">
+          Development Services Include
+        </div>
+
+        <div class="dev-checklist">
+
+          <div
+            class="dev-check-item"
+            *ngFor="let item of devServices"
+          >
+            <span class="dev-check-ico">✓</span>
+            <span>{{ item }}</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="dev-services-visual">
+
+        <div class="dev-visual-top">
+          <img
+            src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=1000&q=80&auto=format&fit=crop"
+            alt="Project management dashboard"
+          >
+        </div>
+
+        <div class="dev-visual-grid">
+
+          <div class="dev-visual-cell">
+            <img
+              src="https://images.unsplash.com/photo-1550439062-609e1531270e?w=500&q=80&auto=format&fit=crop"
+              alt="Code on screen"
+            >
+          </div>
+
+          <div class="dev-visual-cell">
+            <img
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=500&q=80&auto=format&fit=crop"
+              alt="Team reviewing product design"
+            >
+          </div>
+
+          <div class="dev-visual-cell">
+            <img
+              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&q=80&auto=format&fit=crop"
+              alt="Trading dashboard chart"
+            >
+          </div>
+
+          <div class="dev-visual-cell">
+            <img
+              src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=500&q=80&auto=format&fit=crop"
+              alt="Healthcare surgical team"
+            >
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ─── IT CONSULTING & DIGITAL TRANSFORMATION ────────────── -->
+<section class="consulting-section">
+
+  <div
+    class="consulting-bg"
+    style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80&auto=format&fit=crop');"
+  ></div>
+
+  <div class="consulting-overlay"></div>
+
+  <div class="container consulting-inner">
+
+    <div class="consulting-layout">
+
+      <div class="consulting-copy">
+
+        <div class="consulting-badge">
+          <span class="consulting-badge-ico">🛡️</span>
+          IT Consulting
+        </div>
+
+        <h2 class="consulting-title">
+          IT Consulting &
+          <span class="consulting-title-accent">Digital Transformation</span>
+        </h2>
+
+        <p class="consulting-lead">
+          Technology should simplify operations — not create complexity.
+        </p>
+
+        <p class="consulting-sub">
+          Dharwin Business Solutions helps businesses modernize infrastructure,
+          automate workflows, optimize operations, and implement scalable
+          technology ecosystems.
+        </p>
+
+        <div class="consulting-label">
+          Consulting Services Include
+        </div>
+
+      </div>
+
+
+      <div class="consulting-grid">
+
+        <div
+          class="consulting-chip"
+          *ngFor="let service of consultingServices"
+        >
+          <span class="consulting-chip-ico">
+            {{ service.icon }}
+          </span>
+          <span>{{ service.title }}</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ─── INDUSTRIES WE SUPPORT ──────────────────────────────── -->
+<section class="section industries-section">
+
+  <div class="container">
+
+    <div class="industries-header">
+
+      <div class="industries-header-copy">
+
+        <div class="section-tag industries-tag">
+          Cross-Industry Expertise
+        </div>
+
+        <h2 class="industries-title">
+          Industries We Support
+        </h2>
+
+        <p class="industries-sub">
+          Dharwin Business Solutions supports organizations across multiple
+          industries including:
+        </p>
+
+      </div>
+
+      <div class="industries-count">
+        <div class="industries-count-num">9</div>
+        <div class="industries-count-label">Sectors</div>
+      </div>
+
+    </div>
+
+
+    <div class="industries-grid">
+
+      <!-- Row A: Technology & SaaS (large) + stacked Recruitment / Healthcare -->
+      <div class="ind-row ind-row-a">
+
+        <div class="ind-card ind-card-large">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80&auto=format&fit=crop"
+            alt="Technology & SaaS"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">🔄</div>
+          <div class="ind-card-name">Technology & SaaS</div>
+        </div>
+
+        <div class="ind-stack">
+
+          <div class="ind-card">
+            <img
+              src="https://images.unsplash.com/photo-1552581234-26160f608093?w=700&q=80&auto=format&fit=crop"
+              alt="Recruitment & Staffing"
+            >
+            <div class="ind-card-overlay"></div>
+            <div class="ind-card-ico">👥</div>
+            <div class="ind-card-name">Recruitment & Staffing</div>
+          </div>
+
+          <div class="ind-card">
+            <img
+              src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=700&q=80&auto=format&fit=crop"
+              alt="Healthcare"
+            >
+            <div class="ind-card-overlay"></div>
+            <div class="ind-card-ico">✅</div>
+            <div class="ind-card-name">Healthcare</div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Row B: Logistics / Real Estate / Finance -->
+      <div class="ind-row ind-row-b">
+
+        <div class="ind-card">
+          <img
+            src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=700&q=80&auto=format&fit=crop"
+            alt="Logistics & Supply Chain"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">📦</div>
+          <div class="ind-card-name">Logistics & Supply Chain</div>
+        </div>
+
+        <div class="ind-card">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80&auto=format&fit=crop"
+            alt="Real Estate"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">🏢</div>
+          <div class="ind-card-name">Real Estate</div>
+        </div>
+
+        <div class="ind-card">
+          <img
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80&auto=format&fit=crop"
+            alt="Finance & Consulting"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">💳</div>
+          <div class="ind-card-name">Finance & Consulting</div>
+        </div>
+
+      </div>
+
+
+      <!-- Row C: E-Commerce / Professional Services -->
+      <div class="ind-row ind-row-c">
+
+        <div class="ind-card">
+          <img
+            src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80&auto=format&fit=crop"
+            alt="E-Commerce"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">🏷️</div>
+          <div class="ind-card-name">E-Commerce</div>
+        </div>
+
+        <div class="ind-card ind-card-highlight">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80&auto=format&fit=crop"
+            alt="Professional Services"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">🤝</div>
+          <div class="ind-card-name">Professional Services</div>
+        </div>
+
+      </div>
+
+
+      <!-- Row D: Enterprise Operations (full width) -->
+      <div class="ind-row ind-row-d">
+
+        <div class="ind-card ind-card-full">
+          <img
+            src="https://images.unsplash.com/photo-1565087243610-2d1ab0e0be47?w=1400&q=80&auto=format&fit=crop"
+            alt="Enterprise Operations"
+          >
+          <div class="ind-card-overlay"></div>
+          <div class="ind-card-ico">⚙️</div>
+          <div class="ind-card-name">Enterprise Operations</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
 <!-- ─── WHO WE HELP ───────────────────────────────────────── -->
 <section class="section who-section">
 
@@ -61,8 +422,7 @@
 
       <div
         class="biz-card"
-        *ngFor="let business of businesses; let i = index"
-        [style.animation-delay]="(i * 0.1) + 's'"
+        *ngFor="let business of businesses"
       >
 
         <div class="biz-img">
@@ -92,55 +452,48 @@
 </section>
 
 
-<!-- ─── STATS BAND ────────────────────────────────────────── -->
-<section class="stats-band">
+<!-- ─── STATS (DARK / PAYMENTS THEME) ─────────────────────── -->
+<section class="stats-dark">
 
-  <div class="container">
+  <div class="stats-dark-dots"></div>
+  <div class="stats-glow-orb"></div>
 
-    <div class="stats-row">
+  <div class="container stats-dark-inner">
 
-      <div class="stat-block">
-        <div class="stat-num-big">
-          {{ websitesDelivered }}+
-        </div>
+    <div class="stats-dark-kicker">
+      By The Numbers
+    </div>
 
-        <div class="stat-label-big">
-          Websites Delivered
-        </div>
+    <div class="stats-dark-row">
+
+      <div
+        class="stat-dark-block"
+        *ngFor="let stat of paymentStats"
+      >
+        <div class="stat-dark-label">{{ stat.label }}</div>
+        <div class="stat-dark-value">{{ stat.value }}</div>
+        <div class="stat-dark-sub">{{ stat.sub }}</div>
       </div>
 
+    </div>
 
-      <div class="stat-block">
-        <div class="stat-num-big">
-          {{ launchTime }} Days
-        </div>
+    <div class="stats-dark-hero">
 
-        <div class="stat-label-big">
-          Average Launch Time
-        </div>
-      </div>
+      <h2 class="stats-dark-heading">
+        Where everything<br>
+        payments connect
+      </h2>
 
+      <p class="stats-dark-tagline">
+        Trusted by 500+ enterprises worldwide.
+      </p>
 
-      <div class="stat-block">
-        <div class="stat-num-big">
-          {{ satisfaction }}%
-        </div>
-
-        <div class="stat-label-big">
-          Client Satisfaction
-        </div>
-      </div>
-
-
-      <div class="stat-block">
-        <div class="stat-num-big">
-          {{ rating }}★
-        </div>
-
-        <div class="stat-label-big">
-          Average Rating
-        </div>
-      </div>
+      <a routerLink="/contact" class="btn-dark-cta">
+        Schedule a call
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </a>
 
     </div>
 
@@ -148,213 +501,6 @@
 
 </section>
 
-
-<!-- ─── HOW IT WORKS ──────────────────────────────────────── -->
-<section class="section how-section">
-
-  <div class="container">
-
-    <div class="how-grid">
-
-      <div>
-
-        <div class="section-tag">
-          How It Works
-        </div>
-
-        <h2 class="section-title">
-          From Idea to Live Website<br>
-          in 3 Simple Steps
-        </h2>
-
-        <p class="section-sub how-description">
-          Our streamlined process gets you online fast —
-          no technical knowledge needed.
-        </p>
-
-
-        <div class="steps-list">
-
-          <div
-            class="step"
-            *ngFor="let step of steps; let i = index"
-          >
-
-            <div class="step-track">
-
-              <div class="step-num">
-                {{ i + 1 }}
-              </div>
-
-              <div
-                class="step-connector"
-                *ngIf="i < steps.length - 1"
-              ></div>
-
-            </div>
-
-
-            <div class="step-body">
-
-              <span class="step-icon">
-                {{ step.icon }}
-              </span>
-
-              <div>
-                <h3>{{ step.title }}</h3>
-                <p>{{ step.desc }}</p>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- Process Image -->
-
-      <div class="how-visual-wrap">
-
-        <div class="how-visual">
-
-          <img
-            src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80&auto=format&fit=crop"
-            alt="Our process"
-          >
-
-        </div>
-
-
-        <div class="how-status">
-
-          <div class="ps-row done">
-            <div class="ps-check">✓</div>
-
-            <span>Design approved</span>
-
-            <span class="status-right">
-              ✅
-            </span>
-          </div>
-
-
-          <div class="ps-row done">
-            <div class="ps-check">✓</div>
-
-            <span>Content uploaded</span>
-
-            <span class="status-right">
-              ✅
-            </span>
-          </div>
-
-
-          <div class="ps-row">
-            <div class="ps-check ps-spin">↻</div>
-
-            <span>Going live...</span>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ─── FEATURES ──────────────────────────────────────────── -->
-<section class="section feat-section">
-
-  <div class="container">
-
-    <div class="feat-layout">
-
-      <div class="feat-intro">
-
-        <div class="section-tag">
-          Why TryNetra
-        </div>
-
-        <h2 class="section-title">
-          Everything You Need<br>
-          to Succeed Online
-        </h2>
-
-        <p class="section-sub">
-          We don't just build websites — we build your
-          entire digital foundation for growth.
-        </p>
-
-
-        <a
-          routerLink="/services"
-          class="btn btn-primary feat-button"
-        >
-
-          Explore Services
-
-          <svg
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7"></path>
-          </svg>
-
-        </a>
-
-
-        <div class="feat-photo">
-
-          <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80&auto=format&fit=crop"
-            alt="Team working"
-          >
-
-        </div>
-
-      </div>
-
-
-      <div class="feat-grid">
-
-        <div
-          class="feat-card"
-          *ngFor="let feature of features; let i = index"
-          [style.animation-delay]="(i * 0.08) + 's'"
-        >
-
-          <div class="feat-icon">
-            {{ feature.icon }}
-          </div>
-
-          <h4>
-            {{ feature.title }}
-          </h4>
-
-          <p>
-            {{ feature.desc }}
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
 
 
 <!-- ─── TESTIMONIALS ──────────────────────────────────────── -->
@@ -385,7 +531,6 @@
         class="testi-card"
         *ngFor="let t of testimonials; let i = index"
         [class.testi-featured]="i === 1"
-        [style.animation-delay]="(i * 0.13) + 's'"
       >
 
         <div class="testi-quote">

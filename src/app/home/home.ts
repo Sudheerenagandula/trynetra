@@ -24,16 +24,72 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
 
   /* =========================================================================
-     STATS
+     PAYMENTS STATS (dark section)
      ========================================================================= */
 
-  websitesDelivered = 50;
+  paymentStats = [
+    { label: 'Annual TPV',  value: '$1 Tn+',   sub: 'Efficiency'   },
+    { label: 'Daily Txns.', value: '300 Mn+',  sub: 'Scalability'  },
+    { label: 'Peak TPS',    value: '50 k+',    sub: 'Agility'      },
+    { label: 'Uptime',      value: '99.999%',  sub: 'Reliability'  }
+  ];
 
-  launchTime = 7;
 
-  satisfaction = 98;
+  /* =========================================================================
+     VALUE PROPOSITION
+     ========================================================================= */
 
-  rating = 5;
+  valueProps = [
+    {
+      icon: '💡',
+      title: 'From Idea to Launch',
+      desc: 'We partner with you from day one, turning your idea into a fully developed, launch-ready product.'
+    },
+    {
+      icon: '🎧',
+      title: 'Priority Customer Support',
+      desc: 'Dedicated support that keeps you moving forward and minimizes challenges along the way.'
+    },
+    {
+      icon: '📈',
+      title: 'Built for Max Growth',
+      desc: 'We minimize the roadblocks so your business can focus purely on scaling with confidence.'
+    },
+    {
+      icon: '⏱️',
+      title: 'We Value Your Time',
+      desc: 'Time is your most important business resource — we work efficiently so you never lose momentum.'
+    }
+  ];
+
+
+  /* =========================================================================
+     SOFTWARE DEVELOPMENT SERVICES
+     ========================================================================= */
+
+  devServices = [
+    'Web Application Development',
+    'Mobile App Development',
+    'SaaS Product Engineering',
+    'CRM & ERP Development',
+    'Enterprise Dashboard Systems',
+    'API Development & Integration',
+    'AI-Integrated Software Platforms'
+  ];
+
+
+  /* =========================================================================
+     IT CONSULTING SERVICES
+     ========================================================================= */
+
+  consultingServices = [
+    { icon: '🌐', title: 'Digital Transformation Strategy' },
+    { icon: '☁️', title: 'Cloud Infrastructure Planning'   },
+    { icon: '🤖', title: 'AI Adoption Consulting'           },
+    { icon: '⚙️', title: 'Process Automation'               },
+    { icon: '🔧', title: 'Workflow Engineering'             },
+    { icon: '🚀', title: 'Technology Modernization'         }
+  ];
 
 
   /* =========================================================================
@@ -217,7 +273,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         this.resizeHandler
       );
     }
-
   }
 
 
@@ -609,12 +664,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
 
         context.fillStyle =
-          `rgba(
-            255,
-            255,
-            255,
-            ${particle.opacity}
-          )`;
+          `rgba(${255}, ${255}, ${255}, ${particle.opacity})`;
 
 
         context.shadowColor =
