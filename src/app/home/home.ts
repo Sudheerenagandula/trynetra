@@ -1,22 +1,21 @@
 import {
   AfterViewInit, Component, ElementRef, OnDestroy, ViewChild
 } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 
 interface Particle {
   x: number;
   y: number;
-
   vx: number;
   vy: number;
-
   size: number;
   opacity: number;
 }
 
-
 @Component({
   selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './home.html',
   styleUrls: ['./home.css']
 })
@@ -196,31 +195,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-
-  /* =========================================================================
-     TESTIMONIALS
-     ========================================================================= */
-
-  testimonials = [
-    {
-      text: 'The entire process was smooth and professional. Our new website looks modern and has helped us build more credibility online.',
-      name: 'Rahul Sharma',
-      role: 'Business Owner',
-      avatar: 'https://i.pravatar.cc/150?img=12'
-    },
-    {
-      text: 'TryNetra understood exactly what we needed. The design, communication and final result exceeded our expectations.',
-      name: 'Priya Reddy',
-      role: 'Founder',
-      avatar: 'https://i.pravatar.cc/150?img=47'
-    },
-    {
-      text: 'We went from having almost no online presence to a professional website that we are proud to share with our customers.',
-      name: 'Arjun Kumar',
-      role: 'Entrepreneur',
-      avatar: 'https://i.pravatar.cc/150?img=33'
-    }
-  ];
 
 
   /* =========================================================================
