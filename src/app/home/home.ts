@@ -21,7 +21,6 @@ interface Particle {
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
 
-
   /* =========================================================================
      PAYMENTS STATS (dark section)
      ========================================================================= */
@@ -32,7 +31,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { label: 'Peak TPS',    value: '50 k+',    sub: 'Agility'      },
     { label: 'Uptime',      value: '99.999%',  sub: 'Reliability'  }
   ];
-
 
   /* =========================================================================
      VALUE PROPOSITION
@@ -61,7 +59,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-
   /* =========================================================================
      SOFTWARE DEVELOPMENT SERVICES
      ========================================================================= */
@@ -76,7 +73,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     'AI-Integrated Software Platforms'
   ];
 
-
   /* =========================================================================
      IT CONSULTING SERVICES
      ========================================================================= */
@@ -89,7 +85,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { icon: '🔧', title: 'Workflow Engineering'             },
     { icon: '🚀', title: 'Technology Modernization'         }
   ];
-
 
   /* =========================================================================
      BUSINESS TYPES
@@ -134,7 +129,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-
   /* =========================================================================
      PROCESS STEPS
      ========================================================================= */
@@ -156,7 +150,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       desc: 'After your approval, we launch your website and help you establish a strong online presence.'
     }
   ];
-
 
   /* =========================================================================
      FEATURES
@@ -195,8 +188,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-
-
   /* =========================================================================
      PARTICLE CANVAS
      ========================================================================= */
@@ -204,13 +195,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   @ViewChild('particleCanvas')
   particleCanvas!: ElementRef<HTMLCanvasElement>;
 
-
   private animationFrameId: number | null = null;
-
   private resizeHandler!: () => void;
-
   private particles: Particle[] = [];
-
 
   private readonly mouse = {
     x: 0,
@@ -218,13 +205,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     active: false
   };
 
-
-  private readonly particleCount = 75;
-
+  private readonly particleCount = 100;
   private readonly connectionDistance = 150;
-
-  private readonly mouseDistance = 170;
-
+  private readonly mouseDistance = 200;
 
   /* =========================================================================
      LIFECYCLE
@@ -234,9 +217,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.initializeParticles();
   }
 
-
   ngOnDestroy(): void {
-
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
     }
@@ -249,34 +230,27 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-
   /* =========================================================================
      PARTICLE INITIALIZATION
      ========================================================================= */
 
   private initializeParticles(): void {
-
     const canvas =
       this.particleCanvas.nativeElement;
 
     const context =
       canvas.getContext('2d');
 
-
     if (!context) {
       return;
     }
 
-
     this.resizeHandler = (): void => {
-
       const hero =
         canvas.parentElement;
-
       if (!hero) {
         return;
       }
-
 
       const width =
         hero.clientWidth;
@@ -287,20 +261,17 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       const pixelRatio =
         window.devicePixelRatio || 1;
 
-
       canvas.width =
         width * pixelRatio;
 
       canvas.height =
         height * pixelRatio;
 
-
       canvas.style.width =
         `${width}px`;
 
       canvas.style.height =
         `${height}px`;
-
 
       context.setTransform(
         pixelRatio,
@@ -311,31 +282,24 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         0
       );
 
-
       this.createParticles(
         width,
         height
       );
-
     };
 
-
     this.resizeHandler();
-
 
     window.addEventListener(
       'resize',
       this.resizeHandler
     );
 
-
     canvas.addEventListener(
       'mousemove',
       (event: MouseEvent) => {
-
         const rect =
           canvas.getBoundingClientRect();
-
 
         this.mouse.x =
           event.clientX - rect.left;
@@ -344,10 +308,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           event.clientY - rect.top;
 
         this.mouse.active = true;
-
       }
     );
-
 
     canvas.addEventListener(
       'mouseleave',
@@ -356,15 +318,12 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       }
     );
 
-
     const animate = (): void => {
-
       const width =
         canvas.clientWidth;
 
       const height =
         canvas.clientHeight;
-
 
       context.clearRect(
         0,
@@ -373,35 +332,27 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         height
       );
 
-
       this.updateParticles(
         width,
         height
       );
 
-
       this.drawConnections(
         context
       );
-
 
       this.drawParticles(
         context
       );
 
-
       this.animationFrameId =
         requestAnimationFrame(
           animate
         );
-
     };
 
-
     animate();
-
   }
-
 
   /* =========================================================================
      CREATE PARTICLES
@@ -411,18 +362,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     width: number,
     height: number
   ): void {
-
     this.particles = [];
-
 
     for (
       let i = 0;
       i < this.particleCount;
       i++
     ) {
-
       this.particles.push({
-
         x:
           Math.random() * width,
 
@@ -430,49 +377,41 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           Math.random() * height,
 
         vx:
-          (Math.random() - 0.5) * 0.45,
+          (Math.random() - 0.5) * 0.5,
 
         vy:
-          (Math.random() - 0.5) * 0.45,
+          (Math.random() - 0.5) * 0.5,
 
         size:
-          Math.random() * 2.5 + 1,
+          Math.random() * 3 + 1.5,
 
         opacity:
-          Math.random() * 0.55 + 0.35
-
+          Math.random() * 0.6 + 0.4
       });
-
     }
-
   }
 
-
   /* =========================================================================
-     UPDATE PARTICLES
+     UPDATE PARTICLES - PARTICLES FOLLOW CURSOR
      ========================================================================= */
 
   private updateParticles(
     width: number,
     height: number
   ): void {
-
     this.particles.forEach(
       (particle: Particle) => {
-
+        // Apply normal velocity
         particle.x += particle.vx;
-
         particle.y += particle.vy;
 
-
+        // If mouse is active, attract particles toward cursor
         if (this.mouse.active) {
-
           const dx =
-            particle.x - this.mouse.x;
+            this.mouse.x - particle.x;
 
           const dy =
-            particle.y - this.mouse.y;
-
+            this.mouse.y - particle.y;
 
           const distance =
             Math.sqrt(
@@ -480,54 +419,43 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
               dy * dy
             );
 
-
           if (
             distance > 0 &&
             distance < this.mouseDistance
           ) {
-
             const force =
               (this.mouseDistance - distance) /
               this.mouseDistance;
 
-
+            // Attract particles TO the cursor (positive direction)
             particle.x +=
               (dx / distance) *
               force *
-              0.8;
-
+              2.5;
 
             particle.y +=
               (dy / distance) *
               force *
-              0.8;
-
+              2.5;
           }
-
         }
 
-
+        // Wrap around edges
         if (particle.x < -10) {
           particle.x = width + 10;
         }
-
         if (particle.x > width + 10) {
           particle.x = -10;
         }
-
         if (particle.y < -10) {
           particle.y = height + 10;
         }
-
         if (particle.y > height + 10) {
           particle.y = -10;
         }
-
       }
     );
-
   }
-
 
   /* =========================================================================
      DRAW CONNECTIONS
@@ -536,25 +464,21 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private drawConnections(
     context: CanvasRenderingContext2D
   ): void {
-
     for (
       let i = 0;
       i < this.particles.length;
       i++
     ) {
-
       for (
         let j = i + 1;
         j < this.particles.length;
         j++
       ) {
-
         const particleA =
           this.particles[i];
 
         const particleB =
           this.particles[j];
-
 
         const dx =
           particleA.x - particleB.x;
@@ -562,57 +486,43 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         const dy =
           particleA.y - particleB.y;
 
-
         const distance =
           Math.sqrt(
             dx * dx +
             dy * dy
           );
 
-
         if (
           distance <
           this.connectionDistance
         ) {
-
           const opacity =
             1 -
             distance /
             this.connectionDistance;
 
-
           context.beginPath();
-
 
           context.moveTo(
             particleA.x,
             particleA.y
           );
 
-
           context.lineTo(
             particleB.x,
             particleB.y
           );
 
-
           context.strokeStyle =
-            `rgba(255, 255, 255, ${opacity * 0.32})`;
+            `rgba(255, 255, 255, ${opacity * 0.35})`;
 
-
-          context.lineWidth = 0.8;
-
+          context.lineWidth = 1;
 
           context.stroke();
-
         }
-
       }
-
     }
-
   }
-
 
   /* =========================================================================
      DRAW PARTICLES
@@ -621,12 +531,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private drawParticles(
     context: CanvasRenderingContext2D
   ): void {
-
     this.particles.forEach(
       (particle: Particle) => {
-
         context.beginPath();
-
 
         context.arc(
           particle.x,
@@ -636,25 +543,18 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           Math.PI * 2
         );
 
-
         context.fillStyle =
-          `rgba(${255}, ${255}, ${255}, ${particle.opacity})`;
-
+          `rgba(255, 255, 255, ${particle.opacity})`;
 
         context.shadowColor =
-          'rgba(255, 255, 255, 0.75)';
+          'rgba(255, 255, 255, 0.8)';
 
-        context.shadowBlur = 8;
-
+        context.shadowBlur = 10;
 
         context.fill();
 
-
         context.shadowBlur = 0;
-
       }
     );
-
   }
-
 }
